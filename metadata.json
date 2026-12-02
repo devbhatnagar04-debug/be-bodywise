@@ -1,0 +1,6 @@
+{
+  "name": "BODYWISE INSIDER",
+  "description": "Beyond the purchase. Your skin. Your journey. A personalised personal-care companion, progress tracker, and co-creation platform for Be Bodywise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
