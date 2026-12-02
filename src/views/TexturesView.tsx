@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Droplets } from 'lucide-react';
+import { Droplets, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PRODUCTS } from '../data/products';
 import { MascotBubble } from '../components/MascotPip';
@@ -136,13 +136,24 @@ export const TexturesView: React.FC = () => {
 
                 <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
                   <span className="text-xs text-[#64748B] truncate">{product.sizeLabel}</span>
-                  <button
-                    type="button"
-                    onClick={() => navigate('journey', { productId: product.id })}
-                    className="text-xs font-semibold text-[#1557B0] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Track in Journey →
-                  </button>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <a
+                      href={product.buyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E2F5C] hover:text-[#1557B0] whitespace-nowrap"
+                    >
+                      Buy
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => navigate('journey', { productId: product.id })}
+                      className="text-xs font-semibold text-[#1557B0] hover:underline whitespace-nowrap cursor-pointer"
+                    >
+                      Track in Journey →
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

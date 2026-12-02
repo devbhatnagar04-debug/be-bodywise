@@ -134,6 +134,7 @@ export interface Product {
   priceNote?: string;
   sizeLabel: string;
   image: string;
+  buyUrl: string;
   qrCodeDemo: string;
   tagline: string;
   concerns: ConcernOption[];

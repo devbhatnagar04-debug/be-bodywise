@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookmarkCheck, Check, RotateCcw, Scale } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookmarkCheck, Check, ExternalLink, RotateCcw, Scale } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PRODUCTS } from '../data/products';
 import {
@@ -670,6 +670,15 @@ export const DiscoverView: React.FC = () => {
                     </div>
 
                     <div className="p-5 pt-0 flex flex-col gap-2">
+                      <a
+                        href={product.buyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 px-4 rounded-xl bg-[#0E2F5C] text-white text-xs font-semibold hover:bg-[#1557B0] transition-colors inline-flex items-center justify-center gap-1.5"
+                      >
+                        Buy on Be Bodywise
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
                       <button
                         type="button"
                         onClick={() => navigate('journey', { productId: product.id })}

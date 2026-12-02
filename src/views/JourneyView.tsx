@@ -5,6 +5,7 @@ import {
   Camera,
   CheckCircle2,
   Edit3,
+  ExternalLink,
   FileBadge,
   Plus,
   QrCode,
@@ -933,6 +934,15 @@ export const JourneyView: React.FC = () => {
                         {activeProduct.name}
                       </h2>
                       <div className="flex flex-wrap items-center gap-3 mt-2">
+                        <a
+                          href={activeProduct.buyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E2F5C] hover:text-[#1557B0]"
+                        >
+                          Buy on Be Bodywise
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
                         <button
                           type="button"
                           onClick={startEditingReg}
@@ -1866,11 +1876,31 @@ export const JourneyView: React.FC = () => {
                           >
                             Not yet
                           </button>
+                          <a
+                            href={activeProduct.buyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0E2F5C] text-white text-xs font-semibold hover:bg-[#1557B0]"
+                          >
+                            Buy Refill on Be Bodywise
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
                         </div>
                       ) : activeReg.refillConfirmed ? (
-                        <p className="text-xs font-medium text-[#1557B0]">
-                          Refill noted (Prototype only — no order is placed automatically).
-                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <p className="text-xs font-medium text-[#1557B0]">
+                            Refill noted (Prototype reminder only — visit Be Bodywise to purchase).
+                          </p>
+                          <a
+                            href={activeProduct.buyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0E2F5C] text-white text-xs font-semibold hover:bg-[#1557B0]"
+                          >
+                            Buy on Be Bodywise
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       ) : (
                         <p className="text-xs text-[#64748B]">
                           Refill prompt snoozed.

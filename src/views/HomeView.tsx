@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Droplets, MessageSquareQuote, Scale } from 'lucide-react';
+import { ArrowRight, BookOpen, Droplets, ExternalLink, MessageSquareQuote, Scale } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PRODUCTS } from '../data/products';
 import { MascotMood, ProductCategory } from '../types';
@@ -397,6 +397,15 @@ export const HomeView: React.FC = () => {
               </div>
 
               <div className="p-4 pt-0 flex flex-col gap-2">
+                <a
+                  href={product.buyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2 px-3 rounded-xl bg-[#0E2F5C] text-white text-xs font-semibold hover:bg-[#1557B0] transition-colors inline-flex items-center justify-center gap-1.5"
+                >
+                  Buy on Be Bodywise
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
                 <button
                   type="button"
                   onClick={() => navigate('journey', { productId: product.id })}

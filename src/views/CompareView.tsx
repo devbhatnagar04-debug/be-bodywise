@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Check } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PRODUCTS } from '../data/products';
 import { MascotBubble } from '../components/MascotPip';
@@ -117,6 +117,15 @@ export const CompareView: React.FC = () => {
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
+                      <a
+                        href={product.buyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0E2F5C] text-white text-xs font-semibold hover:bg-[#1557B0]"
+                      >
+                        Buy on Be Bodywise
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
                       <button
                         type="button"
                         onClick={() => navigate('journey', { productId: product.id })}
